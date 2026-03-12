@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧲 Magnetismus – NuT Klasse 7 Bayern</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0f1729;--card:#1a2540;--card2:#1e2d4a;
+  --cyan:#00c9ff;--orange:#ff6b35;--green:#10b981;
+  --red:#ef4444;--yellow:#fbbf24;--text:#e2e8f0;
+  --text2:#94a3b8;--border:#2d3f5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;
+  background-image:radial-gradient(ellipse at 15% 40%,rgba(0,201,255,.06) 0%,transparent 55%),
+  radial-gradient(ellipse at 85% 70%,rgba(255,107,53,.05) 0%,transparent 55%)}
+header{text-align:center;padding:2rem 1rem 0.5rem;border-bottom:1px solid var(--border)}
+header h1{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,4vw,2.8rem);color:var(--cyan);letter-spacing:1px}
+header p{color:var(--text2);font-size:.9rem;margin-top:.3rem}
+.ds-nav{display:flex;justify-content:center;gap:.5rem;padding:1.2rem 1rem;flex-wrap:wrap}
+.ds-tab{padding:.55rem 1.3rem;border-radius:50px;border:2px solid var(--border);background:var(--card);
+  color:var(--text2);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;transition:all .2s}
+.ds-tab:hover{border-color:var(--cyan);color:var(--cyan)}
+.ds-tab.active{background:var(--cyan);border-color:var(--cyan);color:#0f1729}
+.ds-section{display:none;max-width:940px;margin:0 auto;padding:0 1rem 3rem}
+.ds-section.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sec-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem;padding:1.2rem 1.5rem;
+  background:var(--card);border-radius:14px;border-left:4px solid var(--cyan)}
+.sec-header .ico{font-size:2.2rem}
+.sec-header h2{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--cyan)}
+.sec-header p{color:var(--text2);font-size:.85rem;margin-top:.2rem}
+.task{background:var(--card);border-radius:14px;padding:1.4rem;margin-bottom:1.4rem;
+  border:1px solid var(--border);position:relative;overflow:hidden}
+.task::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--orange))}
+.task-badge{display:inline-flex;align-items:center;gap:.35rem;background:rgba(0,201,255,.1);
+  color:var(--cyan);border:1px solid rgba(0,201,255,.3);border-radius:50px;
+  padding:.18rem .75rem;font-size:.75rem;font-weight:800;margin-bottom:.7rem;text-transform:uppercase;letter-spacing:.5px}
+.task h3{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:.4rem}
+.task .desc{color:var(--text2);font-size:.88rem;margin-bottom:1.1rem;line-height:1.5}
+.tip{background:rgba(0,201,255,.07);border:1px solid rgba(0,201,255,.2);border-radius:8px;
+  padding:.6rem .9rem;font-size:.82rem;color:var(--text2);margin-bottom:1rem}
+.tip::before{content:'💡 '}
+.btn{padding:.5rem 1.2rem;border-radius:8px;border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;transition:all .2s}
+.btn-primary{background:var(--cyan);color:#0f1729}
+.btn-primary:hover{background:#5de0ff;transform:translateY(-1px)}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.fb{padding:.7rem 1rem;border-radius:8px;font-weight:700;margin-top:.8rem;font-size:.88rem}
+.fb.ok{background:rgba(16,185,129,.15);border:1px solid var(--green);color:var(--green)}
+.fb.err{background:rgba(239,68,68,.15);border:1px solid var(--red);color:var(--red)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ── LÜCKENTEXT ─────────────── */
+.lueck{line-height:2.3;font-size:.97rem}
+.blank-wrap{display:inline-block;min-width:90px;border-bottom:2px solid var(--cyan);margin:0 3px;padding:0 3px}
+.blank-wrap input{background:transparent;border:none;outline:none;color:var(--cyan);
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:.92rem;width:100%;text-align:center}
+.blank-wrap.ok-b input{color:var(--green)}
+.blank-wrap.err-b input{color:var(--red)}
+
+/* ── MAGNETFORMEN ────────────── */
+.mf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem;margin-bottom:1rem}
+.mf-shape{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem .6rem;
+  background:var(--card2);border-radius:12px;border:2px solid var(--border);cursor:pointer;transition:all .2s}
+.mf-shape:hover{border-color:var(--cyan)}
+.mf-shape.selected{border-color:var(--orange);background:rgba(255,107,53,.1)}
+.mf-shape.matched{border-color:var(--green);background:rgba(16,185,129,.12);pointer-events:none}
+.mf-shape.wrong{border-color:var(--red);animation:shake .3s ease}
+.mf-name{font-weight:700;font-size:.78rem;text-align:center;line-height:1.3}
+.chip-bank{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chip{padding:.35rem .95rem;background:var(--card2);border:2px solid var(--border);
+  border-radius:50px;font-weight:800;font-size:.82rem;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+.chip.picked{background:var(--orange);border-color:var(--orange);color:#fff}
+.chip.used{opacity:.4;pointer-events:none;text-decoration:line-through}
+
+/* ── MEMORY ──────────────────── */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:480px;margin:0 auto}
+.mc{aspect-ratio:1.3;cursor:pointer;perspective:700px}
+.mc-in{width:100%;height:100%;position:relative;transform-style:preserve-3d;
+  transition:transform .4s;border-radius:10px}
+.mc.flip .mc-in{transform:rotateY(180deg)}
+.mc-f,.mc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;padding:.5rem;text-align:center}
+.mc-f{background:var(--card2);border:2px solid var(--border);font-size:1.4rem;color:var(--cyan)}
+.mc-b{background:var(--card2);border:2px solid var(--cyan);transform:rotateY(180deg);
+  color:var(--text);font-size:.72rem;line-height:1.35;font-weight:700}
+.mc.done .mc-f,.mc.done .mc-b{border-color:var(--green);background:rgba(16,185,129,.15)}
+.mem-score{text-align:center;font-weight:700;color:var(--text2);font-size:.88rem;margin-bottom:.7rem}
+
+/* ── WORTGITTER ──────────────── */
+.wg-wrap{overflow-x:auto;margin-bottom:1rem}
+.wg-table{display:inline-grid;grid-template-columns:repeat(12,34px);gap:2px;
+  font-family:'Space Mono',monospace;font-size:.82rem}
+.gc{width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  background:var(--card2);border:1px solid var(--border);border-radius:4px;cursor:pointer;
+  transition:all .12s;user-select:none;font-weight:700}
+.gc:hover{background:rgba(0,201,255,.1);border-color:var(--cyan)}
+.gc.wg-start{background:rgba(255,107,53,.3);border-color:var(--orange)}
+.gc.wg-sel{background:rgba(255,107,53,.15);border-color:var(--orange)}
+.gc.wg-found{background:rgba(16,185,129,.2);border-color:var(--green);color:var(--green)}
+.wg-wordlist{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.wg-word{padding:.25rem .7rem;background:var(--card2);border:1px solid var(--border);
+  border-radius:6px;font-family:'Space Mono',monospace;font-size:.8rem;transition:all .2s}
+.wg-word.done{background:rgba(16,185,129,.12);border-color:var(--green);color:var(--green);text-decoration:line-through}
+
+/* ── POLREGELN ───────────────── */
+.pol-list{display:flex;flex-direction:column;gap:.8rem}
+.pol-item{padding:1rem;background:var(--card2);border-radius:12px;border:2px solid var(--border)}
+.mag-display{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-bottom:.8rem}
+.mag-bar{display:flex;border-radius:8px;overflow:hidden;height:42px;width:110px;font-weight:900;font-size:1rem}
+.mh{flex:1;display:flex;align-items:center;justify-content:center;color:#fff}
+.mn{background:#3b82f6}.ms{background:#ef4444}
+.vs{font-size:1.4rem;color:var(--text2)}
+.pol-opts{display:flex;gap:.5rem;justify-content:center}
+.pol-opt{padding:.35rem 1.1rem;border-radius:7px;border:2px solid var(--border);
+  background:var(--card);color:var(--text);cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.83rem;transition:all .2s}
+.pol-opt:hover{border-color:var(--cyan);color:var(--cyan)}
+.pol-opt.ok{background:rgba(16,185,129,.2);border-color:var(--green);color:var(--green)}
+.pol-opt.err{background:rgba(239,68,68,.2);border-color:var(--red);color:var(--red)}
+.pol-fb{text-align:center;font-size:.82rem;font-weight:700;min-height:1.1em;margin-top:.4rem}
+
+/* ── PHÄNOMENE MATCHING ──────── */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.match-item{padding:.75rem;background:var(--card2);border:2px solid var(--border);
+  border-radius:10px;cursor:pointer;transition:all .2s;font-size:.83rem;line-height:1.4}
+.match-item:hover:not(.match-done):not(.match-no){border-color:var(--cyan)}
+.match-item.match-sel{border-color:var(--orange);background:rgba(255,107,53,.1)}
+.match-item.match-done{border-color:var(--green);background:rgba(16,185,129,.12);pointer-events:none}
+.match-item.match-no{border-color:var(--red);animation:shake .3s ease}
+.match-lbl{font-size:.68rem;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem}
+
+/* ── MAGNETKRAFT ─────────────── */
+.kraft-list{display:flex;flex-direction:column;gap:.7rem}
+.kraft-row{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;
+  background:var(--card2);border-radius:10px;border:2px solid var(--border);flex-wrap:wrap}
+.kraft-txt{flex:1;font-size:.88rem;min-width:160px}
+.kraft-btns{display:flex;gap:.4rem}
+.kb{padding:.3rem .85rem;border-radius:6px;border:2px solid var(--border);
+  background:transparent;color:var(--text);cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.8rem;transition:all .2s}
+.kb:hover{border-color:var(--cyan)}
+.kb.ok{background:rgba(16,185,129,.2);border-color:var(--green);color:var(--green)}
+.kb.err{background:rgba(239,68,68,.2);border-color:var(--red);color:var(--red)}
+
+/* ── KOMPASS ─────────────────── */
+.kompass-wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.kompass-svg-box{position:relative;width:260px;height:260px}
+.kompass-svg-box svg{width:100%;height:100%}
+.klabel{position:absolute;width:56px;height:28px;display:flex;align-items:center;
+  justify-content:center;border:2px dashed var(--border);border-radius:6px;cursor:pointer;
+  font-weight:800;font-size:.85rem;transition:all .2s;background:var(--card)}
+.klabel:hover{border-color:var(--cyan)}
+.klabel.kfilled{border-color:var(--green);background:rgba(16,185,129,.12);color:var(--green);border-style:solid}
+.klabel.kfilled.kerr{border-color:var(--red);background:rgba(239,68,68,.12);color:var(--red)}
+
+/* ── INFOTEXT ────────────────── */
+.infobox{background:var(--card2);border-left:3px solid var(--cyan);padding:1rem 1.2rem;
+  border-radius:0 10px 10px 0;line-height:1.75;font-size:.9rem;margin-bottom:1.3rem}
+.infobox strong{color:var(--cyan)}
+.infobox ul{padding-left:1.3rem;margin-top:.4rem}
+.infobox li{margin-bottom:.2rem}
+.oq{margin-bottom:1rem}
+.oq p{font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+.oq textarea{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:.88rem;padding:.6rem;
+  resize:vertical;min-height:55px;outline:none;transition:border-color .2s}
+.oq textarea:focus{border-color:var(--cyan)}
+.model-ans{display:none;padding:.6rem .9rem;background:rgba(16,185,129,.1);border:1px solid var(--green);
+  border-radius:8px;font-size:.85rem;margin-top:.5rem;color:var(--green)}
+.model-ans.show{display:block;animation:pop .3s ease}
+
+/* ── FELDLINIEN CANVAS ───────── */
+.feld-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.feld-btn{padding:.45rem 1rem;border-radius:8px;border:2px solid var(--border);
+  background:var(--card2);color:var(--text);cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.83rem;transition:all .2s}
+.feld-btn:hover{border-color:var(--cyan)}
+.feld-btn.feld-active{background:rgba(0,201,255,.15);border-color:var(--cyan);color:var(--cyan)}
+.feld-canvas{width:100%;max-width:480px;height:210px;margin:0 auto;display:block;
+  border-radius:12px;border:1px solid var(--border)}
+.feld-pred{display:flex;gap:.5rem;justify-content:center;margin-bottom:.7rem;flex-wrap:wrap}
+.feld-pred-btn{padding:.4rem 1.1rem;border-radius:8px;border:2px solid var(--border);
+  background:var(--card2);color:var(--text);cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.83rem;transition:all .2s}
+.feld-pred-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.feld-pred-btn.pred-ok{border-color:var(--green);color:var(--green);background:rgba(16,185,129,.15)}
+.feld-pred-btn.pred-err{border-color:var(--red);color:var(--red);background:rgba(239,68,68,.15)}
+.feld-info{text-align:center;font-size:.83rem;color:var(--text2);margin-top:.5rem;min-height:1em}
+
+/* ── QUIZ ────────────────────── */
+.quiz-q{margin-bottom:1.2rem;padding:1rem;background:var(--card2);border-radius:12px}
+.quiz-q p{font-weight:700;font-size:.92rem;margin-bottom:.7rem}
+.quiz-opts{display:flex;flex-direction:column;gap:.35rem}
+.qo{display:flex;align-items:center;gap:.6rem;padding:.45rem .8rem;border-radius:8px;
+  border:2px solid var(--border);cursor:pointer;transition:all .2s;font-size:.88rem}
+.qo:hover{border-color:var(--cyan);background:rgba(0,201,255,.05)}
+.qo.q-ok{border-color:var(--green);background:rgba(16,185,129,.15);color:var(--green)}
+.qo.q-err{border-color:var(--red);background:rgba(239,68,68,.15);color:var(--red)}
+.qo input[type=radio]{accent-color:var(--cyan);flex-shrink:0}
+.quiz-result{text-align:center;padding:1.2rem;background:var(--card2);border-radius:12px;
+  border:2px solid var(--border);margin-top:1rem;display:none}
+.quiz-result.show{display:block;animation:pop .4s ease}
+.score-big{font-family:'Fredoka One',cursive;font-size:3rem;color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧲 Magnetismus</h1>
+  <p>NuT · Klasse 7 · Bayern &nbsp;·&nbsp; 4 Doppelstunden</p>
+</header>
+
+<nav class="ds-nav">
+  <button class="ds-tab active" onclick="showDS(1)">DS 1 – Grundlagen</button>
+  <button class="ds-tab" onclick="showDS(2)">DS 2 – Pole & Wörter</button>
+  <button class="ds-tab" onclick="showDS(3)">DS 3 – Phänomene</button>
+  <button class="ds-tab" onclick="showDS(4)">DS 4 – Elektro & Felder</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     DS 1 – Grundlagen
+══════════════════════════════════════════════════════ -->
+<section id="ds1" class="ds-section active">
+  <div class="sec-header">
+    <span class="ico">📖</span>
+    <div>
+      <h2>Doppelstunde 1 – Grundlagen Magnetismus</h2>
+      <p>Lückentext ausfüllen · Magnetformen kennenlernen</p>
+    </div>
+  </div>
+
+  <!-- TASK 1.1 Lückentext -->
+  <div class="task" id="t11">
+    <div class="task-badge">Aufgabe 1</div>
+    <h3>Der Magnet – Lückentext</h3>
+    <p class="desc">Fülle alle Lücken aus. Drücke dann auf „Überprüfen".</p>
+    <div class="tip">Die Wörter findest du in deinem Heft oder Lehrbuch!</div>
+    <div class="lueck" id="lueck-text"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkLueck()">Überprüfen ✓</button>
+      <button class="btn btn-ghost" onclick="resetLueck()">Neu versuchen ↺</button>
+    </div>
+    <div id="lueck-fb"></div>
+  </div>
+
+  <!-- TASK 1.2 Magnetformen -->
+  <div class="task" id="t12">
+    <div class="task-badge">Aufgabe 2</div>
+    <h3>Magnetformen – Ordne zu</h3>
+    <p class="desc">Klicke zuerst auf einen <strong>Namen</strong> in der Wortbank, dann auf die passende <strong>Form</strong>.</p>
+    <div class="tip">Jede Form hat eine typische Verwendung – schau dir die Symbole genau an!</div>
+    <div class="chip-bank" id="mf-chips"></div>
+    <div class="mf-grid" id="mf-shapes"></div>
+    <div id="mf-fb"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     DS 2 – Pole & Wörter
+══════════════════════════════════════════════════════ -->
+<section id="ds2" class="ds-section">
+  <div class="sec-header">
+    <span class="ico">🔵🔴</span>
+    <div>
+      <h2>Doppelstunde 2 – Magnetpole & Begriffe</h2>
+      <p>Memory · Wortgitter · Polregeln</p>
+    </div>
+  </div>
+
+  <!-- TASK 2.1 Memory -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 3</div>
+    <h3>Bildpaare finden – Memory</h3>
+    <p class="desc">Finde die 8 zusammengehörenden Paare. Klicke zwei Karten an – passen sie zusammen, bleiben sie offen!</p>
+    <div class="mem-score" id="mem-score">Gefunden: 0 / 8</div>
+    <div class="mem-grid" id="mem-grid"></div>
+    <div class="btn-row"><button class="btn btn-ghost" onclick="initMemory()">Neu mischen ↺</button></div>
+  </div>
+
+  <!-- TASK 2.2 Wortgitter -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 4</div>
+    <h3>Wortgitter Magnete</h3>
+    <p class="desc">Finde alle 7 versteckten Wörter! Klicke auf den <strong>ersten</strong> Buchstaben, dann auf den <strong>letzten</strong>.</p>
+    <div class="tip">Wörter können waagerecht, senkrecht oder diagonal versteckt sein.</div>
+    <div class="wg-wordlist" id="wg-words"></div>
+    <div class="wg-wrap"><div class="wg-table" id="wg-grid"></div></div>
+    <div id="wg-fb"></div>
+  </div>
+
+  <!-- TASK 2.3 Polregeln -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 5</div>
+    <h3>Polregeln – Anziehung oder Abstoßung?</h3>
+    <p class="desc">Welche Pole sehen sich? Wähle für jede Situation: <strong>Anziehung</strong> oder <strong>Abstoßung</strong>.</p>
+    <div class="pol-list" id="pol-list"></div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="checkPol()">Alle überprüfen ✓</button></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     DS 3 – Phänomene & Kräfte
+══════════════════════════════════════════════════════ -->
+<section id="ds3" class="ds-section">
+  <div class="sec-header">
+    <span class="ico">🔬</span>
+    <div>
+      <h2>Doppelstunde 3 – Phänomene & Kräfte</h2>
+      <p>Phänomene erklären · Magnetkraft · Kompass beschriften</p>
+    </div>
+  </div>
+
+  <!-- TASK 3.1 Magnetphänomene -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 6</div>
+    <h3>Magnetphänomene – Ordne zu</h3>
+    <p class="desc">Klicke auf ein <strong>Phänomen</strong> (links) und dann auf die passende <strong>Erklärung</strong> (rechts).</p>
+    <div class="match-cols">
+      <div id="ph-left"></div>
+      <div id="ph-right"></div>
+    </div>
+    <div id="ph-fb"></div>
+  </div>
+
+  <!-- TASK 3.2 Magnetkraft -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 7</div>
+    <h3>Magnetkraft – Größer oder kleiner?</h3>
+    <p class="desc">Die Magnetkraft wird … <strong>größer</strong> oder <strong>kleiner</strong>? Klicke auf die richtige Antwort!</p>
+    <div class="kraft-list" id="kraft-list"></div>
+  </div>
+
+  <!-- TASK 3.3 Kompass -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 8</div>
+    <h3>Kompass beschriften</h3>
+    <p class="desc">Klicke zuerst auf eine <strong>Himmelsrichtung</strong> in der Wortbank, dann auf die passende <strong>Position</strong> am Kompass.</p>
+    <div class="kompass-wrap">
+      <div class="chip-bank" id="komp-chips"></div>
+      <div class="kompass-svg-box" id="komp-box">
+        <svg viewBox="0 0 260 260" id="komp-svg">
+          <!-- Outer ring -->
+          <circle cx="130" cy="130" r="120" fill="#1a2540" stroke="#2d3f5e" stroke-width="3"/>
+          <circle cx="130" cy="130" r="120" fill="none" stroke="rgba(0,201,255,.15)" stroke-width="1"/>
+          <!-- Tick marks every 30° -->
+          <line x1="130" y1="10" x2="130" y2="24" stroke="#2d3f5e" stroke-width="2"/>
+          <line x1="130" y1="236" x2="130" y2="250" stroke="#2d3f5e" stroke-width="2"/>
+          <line x1="10" y1="130" x2="24" y2="130" stroke="#2d3f5e" stroke-width="2"/>
+          <line x1="236" y1="130" x2="250" y2="130" stroke="#2d3f5e" stroke-width="2"/>
+          <!-- Diagonal ticks -->
+          <line x1="45" y1="45" x2="55" y2="55" stroke="#2d3f5e" stroke-width="1.5"/>
+          <line x1="215" y1="45" x2="205" y2="55" stroke="#2d3f5e" stroke-width="1.5"/>
+          <line x1="45" y1="215" x2="55" y2="205" stroke="#2d3f5e" stroke-width="1.5"/>
+          <line x1="215" y1="215" x2="205" y2="205" stroke="#2d3f5e" stroke-width="1.5"/>
+          <!-- Compass needle: red=N, white=S -->
+          <polygon points="130,30 137,130 130,148 123,130" fill="#ef4444" opacity=".9"/>
+          <polygon points="130,230 137,130 130,112 123,130" fill="#94a3b8" opacity=".9"/>
+          <!-- Center -->
+          <circle cx="130" cy="130" r="9" fill="#0f1729" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="130" cy="130" r="3" fill="#94a3b8"/>
+          <!-- Gehäuse label -->
+          <text x="200" y="200" fill="#2d3f5e" font-size="9" font-family="Nunito,sans-serif">Gehäuse</text>
+        </svg>
+        <!-- Label spots -->
+        <div class="klabel" id="kl-N" style="top:-4px;left:50%;transform:translateX(-50%)" onclick="placeKLabel('N')"></div>
+        <div class="klabel" id="kl-S" style="bottom:-4px;left:50%;transform:translateX(-50%)" onclick="placeKLabel('S')"></div>
+        <div class="klabel" id="kl-O" style="right:-4px;top:50%;transform:translateY(-50%)" onclick="placeKLabel('O')"></div>
+        <div class="klabel" id="kl-W" style="left:-4px;top:50%;transform:translateY(-50%)" onclick="placeKLabel('W')"></div>
+      </div>
+      <div id="komp-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     DS 4 – Elektrizität & Felder
+══════════════════════════════════════════════════════ -->
+<section id="ds4" class="ds-section">
+  <div class="sec-header">
+    <span class="ico">⚡</span>
+    <div>
+      <h2>Doppelstunde 4 – Elektromagnetismus & Felder</h2>
+      <p>Elektromagnetismus · Feldlinien · Abschlussquiz</p>
+    </div>
+  </div>
+
+  <!-- TASK 4.1 Elektrizität -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 9</div>
+    <h3>Magnetismus und Elektrizität</h3>
+    <p class="desc">Lies den Text sorgfältig. Beantworte dann die Fragen in eigenen Worten.</p>
+    <div class="infobox">
+      <strong>Oersteds Entdeckung (1820)</strong><br>
+      Der dänische Physiker Hans Christian Oersted entdeckte, dass ein stromdurchflossener Leiter eine Kompassnadel ablenkt. Das beweist: <strong>Elektrischer Strom erzeugt ein Magnetfeld!</strong>
+      <br><br>
+      <strong>Der Elektromagnet</strong><br>
+      Eine Spule mit vielen Windungen und einem Eisenkern wird zu einem starken Elektromagneten, wenn Strom fließt. Seine Stärke lässt sich verändern durch:
+      <ul>
+        <li>Mehr Windungen → stärkeres Magnetfeld</li>
+        <li>Mehr Strom → stärkeres Magnetfeld</li>
+        <li>Eisenkern → verstärkt das Feld zusätzlich</li>
+        <li>Kein Strom → kein Magnetfeld (abschaltbar!)</li>
+      </ul>
+      <br>
+      <strong>Anwendungen:</strong> Schrottplatz-Kräne, MRT (Medizin), Lautsprecher, Türklingeln, Elektromotoren
+    </div>
+    <div class="oq">
+      <p>① Was entdeckte Oersted im Jahr 1820?</p>
+      <textarea id="eq1" placeholder="Schreibe hier deine Antwort …"></textarea>
+      <button class="btn btn-ghost" style="margin-top:.4rem;font-size:.78rem" onclick="toggleModel('m1')">Musterlösung zeigen ▾</button>
+      <div class="model-ans" id="m1">Oersted entdeckte, dass ein elektrischer Strom (stromdurchflossener Leiter) ein Magnetfeld erzeugt, das eine Kompassnadel ablenkt.</div>
+    </div>
+    <div class="oq">
+      <p>② Nenne drei Faktoren, die einen Elektromagneten stärker machen.</p>
+      <textarea id="eq2" placeholder="Schreibe hier deine Antwort …"></textarea>
+      <button class="btn btn-ghost" style="margin-top:.4rem;font-size:.78rem" onclick="toggleModel('m2')">Musterlösung zeigen ▾</button>
+      <div class="model-ans" id="m2">1. Mehr Windungen in der Spule · 2. Stärkerer Strom · 3. Eisenkern als Verstärker</div>
+    </div>
+    <div class="oq">
+      <p>③ Warum ist ein Elektromagnet nützlicher als ein Dauermagnet auf einem Schrottplatz?</p>
+      <textarea id="eq3" placeholder="Schreibe hier deine Antwort …"></textarea>
+      <button class="btn btn-ghost" style="margin-top:.4rem;font-size:.78rem" onclick="toggleModel('m3')">Musterlösung zeigen ▾</button>
+      <div class="model-ans" id="m3">Der Elektromagnet kann durch Ein- und Ausschalten des Stroms aktiviert und deaktiviert werden. So kann Schrott aufgenommen und an anderer Stelle losgelassen werden. Ein Dauermagnet lässt sich nicht abschalten.</div>
+    </div>
+    <div class="oq">
+      <p>④ Was passiert mit dem Elektromagneten, wenn man den Strom ausschaltet?</p>
+      <div class="quiz-opts" id="elec-mc"></div>
+      <div id="elec-mc-fb"></div>
+    </div>
+  </div>
+
+  <!-- TASK 4.2 Feldlinien -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 10</div>
+    <h3>Magnetfeld und Feldlinien</h3>
+    <p class="desc">Wähle eine Konfiguration der Magnete. Sage zuerst voraus, was passiert – dann zeige die Feldlinien!</p>
+    <div class="tip">Feldlinien verlaufen vom Nordpol (N) zum Südpol (S) außerhalb des Magneten.</div>
+    <div class="feld-btns">
+      <button class="feld-btn feld-active" onclick="selectFeld('NS',this)">N — S (Anziehung)</button>
+      <button class="feld-btn" onclick="selectFeld('NN',this)">N — N (Abstoßung)</button>
+      <button class="feld-btn" onclick="selectFeld('SS',this)">S — S (Abstoßung)</button>
+    </div>
+    <p style="font-size:.85rem;font-weight:700;margin-bottom:.5rem">Was passiert? Deine Vorhersage:</p>
+    <div class="feld-pred">
+      <button class="feld-pred-btn" id="fp-anzieh" onclick="feldPredict('Anziehung')">🔵🔴 Anziehung</button>
+      <button class="feld-pred-btn" id="fp-abstoss" onclick="feldPredict('Abstoßung')">🔵🔵 Abstoßung</button>
+    </div>
+    <div class="feld-info" id="feld-info"></div>
+    <canvas class="feld-canvas" id="feld-cv"></canvas>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-primary" onclick="drawFeldlinien()">Feldlinien anzeigen ⚡</button>
+      <button class="btn btn-ghost" onclick="clearFeld()">Leeren ✕</button>
+    </div>
+    <div id="feld-explain" style="font-size:.85rem;color:var(--text2);margin-top:.7rem;line-height:1.5"></div>
+  </div>
+
+  <!-- TASK 4.3 Quiz -->
+  <div class="task">
+    <div class="task-badge">Aufgabe 11</div>
+    <h3>Fragen zum Magnetismus – Abschlussquiz</h3>
+    <p class="desc">8 Fragen – klicke auf die richtige Antwort. Am Ende siehst du dein Ergebnis!</p>
+    <div id="quiz-qs"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitQuiz()">Quiz auswerten 🏆</button>
+      <button class="btn btn-ghost" onclick="resetQuiz()">Neu starten ↺</button>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <div class="score-big" id="quiz-score">0/8</div>
+      <p id="quiz-msg" style="margin-top:.5rem;font-size:.95rem"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+function showDS(n){
+  document.querySelectorAll('.ds-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ds-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ds'+n).classList.add('active');
+  document.querySelectorAll('.ds-tab')[n-1].classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════
+   TASK 1.1 – LÜCKENTEXT
+═══════════════════════════════════════════════ */
+const lueckData=[
+  {pre:'Magnete ziehen ',ans:'ferromagnetische',suf:' Stoffe an, zum Beispiel Eisen, Nickel und Kobalt.'},
+  {pre:'Alle anderen Stoffe heißen ',ans:'nicht-magnetisch',suf:'.'},
+  {pre:'Jeder Magnet hat einen ',ans:'Nord',suf:'pol und einen Südpol.'},
+  {pre:'Gleiche Pole stoßen sich ',ans:'ab',suf:', ungleiche Pole ziehen sich an.'},
+  {pre:'Diese Regel nennt man ',ans:'Polregel',suf:'.'},
+  {pre:'Die Magnetkraft ist an den ',ans:'Polen',suf:' am stärksten.'},
+  {pre:'Mit zunehmendem ',ans:'Abstand',suf:' nimmt die Magnetkraft ab.'},
+  {pre:'Ein Kompass zeigt immer zum magnetischen ',ans:'Nordpol',suf:' der Erde.'},
+];
+
+function buildLueck(){
+  const c=document.getElementById('lueck-text');
+  c.innerHTML=lueckData.map((d,i)=>
+    `<span>${d.pre}<span class="blank-wrap" id="bw${i}"><input type="text" id="bi${i}" placeholder="?"/></span>${d.suf}</span> `
+  ).join('');
+}
+function checkLueck(){
+  let ok=0;
+  lueckData.forEach((d,i)=>{
+    const inp=document.getElementById('bi'+i);
+    const bw=document.getElementById('bw'+i);
+    const val=inp.value.trim().toLowerCase();
+    const ans=d.ans.toLowerCase();
+    bw.classList.remove('ok-b','err-b');
+    if(val===ans||val===ans.replace('-','')){ ok++; bw.classList.add('ok-b'); }
+    else bw.classList.add('err-b');
+  });
+  const fb=document.getElementById('lueck-fb');
+  fb.className='fb '+(ok===lueckData.length?'ok':'err');
+  fb.textContent=ok===lueckData.length
+    ?'🎉 Perfekt! Alle '+ok+' Lücken richtig!'
+    :''+ok+' von '+lueckData.length+' richtig. Schau nochmal nach! Tipp: Groß-/Kleinschreibung wird ignoriert.';
+}
+function resetLueck(){
+  lueckData.forEach((_,i)=>{
+    document.getElementById('bi'+i).value='';
+    document.getElementById('bw'+i).classList.remove('ok-b','err-b');
+  });
+  document.getElementById('lueck-fb').className='';
+  document.getElementById('lueck-fb').textContent='';
+}
+buildLueck();
+
+/* ═══════════════════════════════════════════════
+   TASK 1.2 – MAGNETFORMEN
+═══════════════════════════════════════════════ */
+const mfForms=[
+  {id:'stab', name:'Stabmagnet', emoji:'',
+   svg:`<svg viewBox="0 0 100 36" width="90" height="32">
+     <rect x="1" y="3" width="48" height="30" rx="5" fill="#3b82f6"/>
+     <text x="25" y="23" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="Nunito,sans-serif">N</text>
+     <rect x="51" y="3" width="48" height="30" rx="5" fill="#ef4444"/>
+     <text x="75" y="23" text-anchor="middle" fill="white" font-weight="bold" font-size="14" font-family="Nunito,sans-serif">S</text>
+   </svg>`},
+  {id:'hufeisen', name:'Hufeisenmagnet', emoji:'',
+   svg:`<svg viewBox="0 0 90 75" width="70" height="58">
+     <path d="M15,12 Q15,65 45,65 Q75,65 75,12" stroke="#888" stroke-width="18" fill="none" stroke-linecap="round"/>
+     <circle cx="15" cy="12" r="10" fill="#3b82f6"/>
+     <circle cx="75" cy="12" r="10" fill="#ef4444"/>
+     <text x="15" y="16" text-anchor="middle" fill="white" font-size="9" font-weight="bold" font-family="Nunito,sans-serif">N</text>
+     <text x="75" y="16" text-anchor="middle" fill="white" font-size="9" font-weight="bold" font-family="Nunito,sans-serif">S</text>
+   </svg>`},
+  {id:'scheibe', name:'Scheibenmagnet', emoji:'',
+   svg:`<svg viewBox="0 0 90 36" width="85" height="34">
+     <ellipse cx="45" cy="18" rx="42" ry="16" fill="#3b82f6"/>
+     <ellipse cx="45" cy="18" rx="42" ry="16" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+     <text x="45" y="22" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Nunito,sans-serif">N / S</text>
+   </svg>`},
+  {id:'ring', name:'Ringmagnet', emoji:'',
+   svg:`<svg viewBox="0 0 70 70" width="56" height="56">
+     <circle cx="35" cy="35" r="32" fill="none" stroke="#3b82f6" stroke-width="16"/>
+     <circle cx="35" cy="35" r="32" fill="none" stroke="#1e3a8a" stroke-width="1"/>
+   </svg>`},
+  {id:'kugel', name:'Kugelmagnet', emoji:'',
+   svg:`<svg viewBox="0 0 66 66" width="54" height="54">
+     <defs><radialGradient id="kg" cx="35%" cy="35%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs>
+     <circle cx="33" cy="33" r="30" fill="url(#kg)"/>
+     <circle cx="23" cy="22" r="7" fill="rgba(255,255,255,.15)"/>
+   </svg>`},
+];
+
+let mfPicked=null;
+let mfMatched=new Set();
+
+function buildMF(){
+  const chips=document.getElementById('mf-chips');
+  const shapes=document.getElementById('mf-shapes');
+  const shuffled=[...mfForms].sort(()=>Math.random()-.5);
+  chips.innerHTML=mfForms.map(f=>
+    `<span class="chip" id="chip-${f.id}" onclick="mfPickChip('${f.id}')">${f.name}</span>`
+  ).join('');
+  shapes.innerHTML=shuffled.map(f=>
+    `<div class="mf-shape" id="shape-${f.id}" onclick="mfPickShape('${f.id}')">
+      ${f.svg}
+      <div class="mf-name" id="shname-${f.id}">???</div>
+    </div>`
+  ).join('');
+}
+function mfPickChip(id){
+  if(mfMatched.has(id)) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('picked'));
+  document.querySelector('#chip-'+id).classList.add('picked');
+  mfPicked=id;
+}
+function mfPickShape(shapeId){
+  if(!mfPicked||mfMatched.has(shapeId)) return;
+  const shape=document.getElementById('shape-'+shapeId);
+  if(mfPicked===shapeId){
+    shape.classList.add('matched');
+    document.getElementById('shname-'+shapeId).textContent=mfForms.find(f=>f.id===shapeId).name;
+    document.getElementById('chip-'+mfPicked).classList.add('used');
+    mfMatched.add(shapeId);
+    mfPicked=null;
+    if(mfMatched.size===mfForms.length){
+      document.getElementById('mf-fb').innerHTML='<div class="fb ok">🎉 Super! Alle Magnetformen richtig zugeordnet!</div>';
+    }
+  } else {
+    shape.classList.add('wrong');
+    setTimeout(()=>shape.classList.remove('wrong'),500);
+    document.getElementById('mf-fb').innerHTML='<div class="fb err">❌ Das passt nicht. Versuche es nochmal!</div>';
+    setTimeout(()=>{document.getElementById('mf-fb').innerHTML='';},1500);
+  }
+}
+buildMF();
+
+/* ═══════════════════════════════════════════════
+   TASK 2.1 – MEMORY
+═══════════════════════════════════════════════ */
+const memPairs=[
+  ['🔵 Nordpol','Pol N – zieht den Südpol an'],
+  ['🔴 Südpol','Pol S – zieht den Nordpol an'],
+  ['⚗️ Ferromagnetisch','Eisen, Nickel & Kobalt'],
+  ['↔️ Abstoßung','N–N oder S–S aufeinander'],
+  ['🤝 Anziehung','N–S treffen aufeinander'],
+  ['🧭 Kompass','Zeigt zum Magnetischen Nordpol'],
+  ['〰️ Feldlinie','Zeigt die Kraftrichtung an'],
+  ['⚡ Elektromagnet','Spule mit Strom & Eisenkern'],
+];
+
+let memFlipped=[],memDone=0,memBlocked=false;
+
+function initMemory(){
+  memFlipped=[];memDone=0;memBlocked=false;
+  document.getElementById('mem-score').textContent='Gefunden: 0 / 8';
+  const all=[];
+  memPairs.forEach((pair,pi)=>{
+    all.push({text:pair[0],pairId:pi,side:0});
+    all.push({text:pair[1],pairId:pi,side:1});
+  });
+  all.sort(()=>Math.random()-.5);
+  const g=document.getElementById('mem-grid');
+  g.innerHTML=all.map((card,idx)=>
+    `<div class="mc" id="mc${idx}" onclick="memClick(${idx})">
+      <div class="mc-in">
+        <div class="mc-f">🧲</div>
+        <div class="mc-b">${card.text}</div>
+      </div>
+    </div>`
+  ).join('');
+  g._cards=all;
+}
+function memClick(idx){
+  if(memBlocked) return;
+  const g=document.getElementById('mem-grid');
+  const cards=g._cards;
+  const el=document.getElementById('mc'+idx);
+  if(el.classList.contains('flip')||el.classList.contains('done')) return;
+  el.classList.add('flip');
+  memFlipped.push(idx);
+  if(memFlipped.length===2){
+    memBlocked=true;
+    const [a,b]=memFlipped;
+    const ca=cards[a],cb=cards[b];
+    if(ca.pairId===cb.pairId){
+      setTimeout(()=>{
+        document.getElementById('mc'+a).classList.add('done');
+        document.getElementById('mc'+b).classList.add('done');
+        memDone++;
+        document.getElementById('mem-score').textContent='Gefunden: '+memDone+' / 8';
+        memFlipped=[];memBlocked=false;
+      },600);
+    } else {
+      setTimeout(()=>{
+        document.getElementById('mc'+a).classList.remove('flip');
+        document.getElementById('mc'+b).classList.remove('flip');
+        memFlipped=[];memBlocked=false;
+      },1000);
+    }
+  }
+}
+initMemory();
+
+/* ═══════════════════════════════════════════════
+   TASK 2.2 – WORTGITTER
+═══════════════════════════════════════════════ */
+const wgGrid=[
+  ['M','A','G','N','E','T','A','B','C','E','K','F'],
+  ['B','C','D','E','F','G','H','I','J','I','O','A'],
+  ['A','N','Z','I','E','H','U','N','G','S','M','B'],
+  ['D','E','F','G','H','I','J','K','L','E','P','C'],
+  ['N','O','R','D','P','O','L','M','N','N','A','D'],
+  ['E','F','G','H','I','J','K','L','M','O','S','E'],
+  ['S','Ü','D','P','O','L','Q','R','S','U','S','F'],
+  ['F','E','L','D','L','I','N','I','E','G','G','H'],
+  ['I','J','K','L','M','N','O','P','Q','R','H','I'],
+  ['J','K','L','M','N','O','P','Q','R','S','J','K'],
+];
+const wgWords=[
+  {word:'MAGNET',cells:[{r:0,c:0},{r:0,c:1},{r:0,c:2},{r:0,c:3},{r:0,c:4},{r:0,c:5}]},
+  {word:'ANZIEHUNG',cells:[{r:2,c:0},{r:2,c:1},{r:2,c:2},{r:2,c:3},{r:2,c:4},{r:2,c:5},{r:2,c:6},{r:2,c:7},{r:2,c:8}]},
+  {word:'NORDPOL',cells:[{r:4,c:0},{r:4,c:1},{r:4,c:2},{r:4,c:3},{r:4,c:4},{r:4,c:5},{r:4,c:6}]},
+  {word:'SÜDPOL',cells:[{r:6,c:0},{r:6,c:1},{r:6,c:2},{r:6,c:3},{r:6,c:4},{r:6,c:5}]},
+  {word:'EISEN',cells:[{r:0,c:9},{r:1,c:9},{r:2,c:9},{r:3,c:9},{r:4,c:9}]},
+  {word:'KOMPASS',cells:[{r:0,c:10},{r:1,c:10},{r:2,c:10},{r:3,c:10},{r:4,c:10},{r:5,c:10},{r:6,c:10}]},
+  {word:'FELDLINIE',cells:[{r:7,c:0},{r:7,c:1},{r:7,c:2},{r:7,c:3},{r:7,c:4},{r:7,c:5},{r:7,c:6},{r:7,c:7},{r:7,c:8}]},
+];
+
+let wgState={startCell:null,foundSet:new Set(),foundWords:new Set()};
+
+function buildWG(){
+  document.getElementById('wg-words').innerHTML=
+    wgWords.map(w=>`<span class="wg-word" id="ww-${w.word}">${w.word}</span>`).join('');
+  const g=document.getElementById('wg-grid');
+  g.innerHTML='';
+  for(let r=0;r<10;r++){
+    for(let c=0;c<12;c++){
+      const el=document.createElement('div');
+      el.className='gc';
+      el.dataset.r=r; el.dataset.c=c;
+      el.textContent=wgGrid[r][c];
+      el.onclick=()=>wgClick(r,c);
+      el.onmouseenter=()=>wgHover(r,c);
+      g.appendChild(el);
+    }
+  }
+}
+
+function wgKey(r,c){return r+','+c}
+
+function getCells(a,b){
+  if(a.r===b.r&&a.c===b.c) return null;
+  const dr=b.r===a.r?0:Math.sign(b.r-a.r);
+  const dc=b.c===a.c?0:Math.sign(b.c-a.c);
+  if(dr!==0&&dc!==0&&Math.abs(b.r-a.r)!==Math.abs(b.c-a.c)) return null;
+  const cells=[];
+  let r=a.r,c=a.c;
+  while(true){cells.push({r,c});if(r===b.r&&c===b.c)break;r+=dr;c+=dc;}
+  return cells;
+}
+
+function wgClick(r,c){
+  if(wgState.foundSet.has(wgKey(r,c))) return;
+  if(!wgState.startCell){
+    wgState.startCell={r,c};
+    wgHighlight(r,c,'wg-start');
+  } else {
+    clearWGSel();
+    const cells=getCells(wgState.startCell,{r,c});
+    if(cells&&cells.length>=2){
+      const word=cells.map(cl=>wgGrid[cl.r][cl.c]).join('');
+      const wordRev=word.split('').reverse().join('');
+      const match=wgWords.find(w=>!wgState.foundWords.has(w.word)&&(w.word===word||w.word===wordRev));
+      if(match){
+        match.cells.forEach(cl=>{
+          wgState.foundSet.add(wgKey(cl.r,cl.c));
+          wgHighlight(cl.r,cl.c,'wg-found');
+        });
+        wgState.foundWords.add(match.word);
+        document.getElementById('ww-'+match.word).classList.add('done');
+        if(wgState.foundWords.size===wgWords.length){
+          document.getElementById('wg-fb').innerHTML='<div class="fb ok" style="margin-top:.8rem">🎉 Alle 7 Wörter gefunden! Ausgezeichnet!</div>';
+        }
+      } else {
+        cells.forEach(cl=>wgHighlight(cl.r,cl.c,'wg-sel'));
+        setTimeout(clearWGSel,600);
+      }
+    }
+    wgState.startCell=null;
+  }
+}
+
+function wgHover(r,c){
+  if(!wgState.startCell) return;
+  clearWGSel();
+  wgHighlight(wgState.startCell.r,wgState.startCell.c,'wg-start');
+  const cells=getCells(wgState.startCell,{r,c});
+  if(cells&&cells.length>=2){
+    cells.slice(1).forEach(cl=>{
+      if(!wgState.foundSet.has(wgKey(cl.r,cl.c))) wgHighlight(cl.r,cl.c,'wg-sel');
+    });
+  }
+}
+
+function wgHighlight(r,c,cls){
+  const el=document.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+  if(el&&!wgState.foundSet.has(wgKey(r,c))) el.classList.add(cls);
+  if(el&&wgState.foundSet.has(wgKey(r,c))) el.classList.add('wg-found');
+}
+
+function clearWGSel(){
+  document.querySelectorAll('.wg-start,.wg-sel').forEach(el=>{
+    el.classList.remove('wg-start','wg-sel');
+    const r=+el.dataset.r,c=+el.dataset.c;
+    if(wgState.foundSet.has(wgKey(r,c))) el.classList.add('wg-found');
+  });
+}
+buildWG();
+
+/* ═══════════════════════════════════════════════
+   TASK 2.3 – POLREGELN
+═══════════════════════════════════════════════ */
+const polData=[
+  {left:{n:'N',s:'S'},right:{n:'N',s:'S'},facing:'NS',ans:'Anziehung',
+   desc:'Der rechte N-Pol schaut dem linken S-Pol gegenüber.'},
+  {left:{n:'N',s:'S'},right:{s:'S',n:'N'},facing:'NN',ans:'Abstoßung',
+   desc:'Die beiden N-Pole schauen sich an.'},
+  {left:{s:'S',n:'N'},right:{n:'N',s:'S'},facing:'SS',ans:'Abstoßung',
+   desc:'Die beiden S-Pole stehen sich gegenüber.'},
+  {left:{s:'S',n:'N'},right:{s:'S',n:'N'},facing:'SN',ans:'Anziehung',
+   desc:'Dem linken N-Pol gegenüber steht der rechte S-Pol.'},
+];
+
+function buildPol(){
+  document.getElementById('pol-list').innerHTML=polData.map((d,i)=>{
+    const lMag=`<div class="mag-bar"><div class="mh ${d.left.n?'mn':'ms'}">${Object.keys(d.left)[0]==='n'?'N':'S'}</div><div class="mh ${Object.keys(d.left)[1]==='s'?'ms':'mn'}">${Object.keys(d.left)[1]==='s'?'S':'N'}</div></div>`;
+    const rMag=`<div class="mag-bar"><div class="mh ${Object.keys(d.right)[0]==='s'?'ms':'mn'}">${Object.keys(d.right)[0]==='s'?'S':'N'}</div><div class="mh ${Object.keys(d.right)[1]==='n'?'mn':'ms'}">${Object.keys(d.right)[1]==='n'?'N':'S'}</div></div>`;
+    return `<div class="pol-item">
+      <div class="mag-display">${lMag}<span class="vs">↔</span>${rMag}</div>
+      <div class="pol-opts">
+        <button class="pol-opt" id="pb${i}a" onclick="polAns(${i},'Anziehung')">Anziehung</button>
+        <button class="pol-opt" id="pb${i}b" onclick="polAns(${i},'Abstoßung')">Abstoßung</button>
+      </div>
+      <div class="pol-fb" id="pol-fb${i}"></div>
+    </div>`;
+  }).join('');
+}
+
+let polAnswered={};
+function polAns(i,choice){
+  if(polAnswered[i]) return;
+  polAnswered[i]=choice;
+}
+function checkPol(){
+  polData.forEach((d,i)=>{
+    const choice=polAnswered[i];
+    const ok=choice===d.ans;
+    const btnA=document.getElementById('pb'+i+'a');
+    const btnB=document.getElementById('pb'+i+'b');
+    [btnA,btnB].forEach(b=>{b.classList.remove('ok','err');b.disabled=true});
+    if(choice==='Anziehung') btnA.classList.add(ok?'ok':'err');
+    if(choice==='Abstoßung') btnB.classList.add(ok?'ok':'err');
+    if(!ok){
+      const correct=d.ans==='Anziehung'?btnA:btnB;
+      correct.classList.add('ok');
+    }
+    document.getElementById('pol-fb'+i).textContent=ok?'✓ '+d.desc:'✗ Falsch. '+d.desc;
+    document.getElementById('pol-fb'+i).style.color=ok?'var(--green)':'var(--red)';
+  });
+}
+buildPol();
+
+/* ═══════════════════════════════════════════════
+   TASK 3.1 – MAGNETPHÄNOMENE
+═══════════════════════════════════════════════ */
+const phPairs=[
+  {id:'ph1',phen:'🪄 Schwebemagnet', expl:'Abstoßung gleichnamiger Pole'},
+  {id:'ph2',phen:'🧭 Kompassnadel dreht sich', expl:'Einfluss des Erdmagnetfelds'},
+  {id:'ph3',phen:'🔩 Eisenspäne bilden Muster', expl:'Sichtbarmachung des Magnetfelds'},
+  {id:'ph4',phen:'🏗️ Kran hebt Schrott', expl:'Elektromagnet kann ein-/ausgeschaltet werden'},
+  {id:'ph5',phen:'📎 Magnet hält am Kühlschrank', expl:'Anziehung an ferromagnetischer Oberfläche'},
+];
+
+let phSelLeft=null,phMatched=new Set();
+
+function buildPh(){
+  const shuffled=[...phPairs].sort(()=>Math.random()-.5);
+  document.getElementById('ph-left').innerHTML=phPairs.map(p=>
+    `<div class="match-item" id="phl-${p.id}" onclick="phClickLeft('${p.id}')">
+      <div class="match-lbl">Phänomen</div>${p.phen}</div>`
+  ).join('');
+  document.getElementById('ph-right').innerHTML=shuffled.map(p=>
+    `<div class="match-item" id="phr-${p.id}" onclick="phClickRight('${p.id}')">
+      <div class="match-lbl">Erklärung</div>${p.expl}</div>`
+  ).join('');
+}
+function phClickLeft(id){
+  if(phMatched.has(id)) return;
+  document.querySelectorAll('#ph-left .match-item').forEach(el=>el.classList.remove('match-sel'));
+  document.getElementById('phl-'+id).classList.add('match-sel');
+  phSelLeft=id;
+}
+function phClickRight(id){
+  if(!phSelLeft||phMatched.has(id)) return;
+  const ok=phSelLeft===id;
+  if(ok){
+    document.getElementById('phl-'+id).classList.remove('match-sel');
+    document.getElementById('phl-'+id).classList.add('match-done');
+    document.getElementById('phr-'+id).classList.add('match-done');
+    phMatched.add(id);
+    phSelLeft=null;
+    if(phMatched.size===phPairs.length){
+      document.getElementById('ph-fb').innerHTML='<div class="fb ok" style="margin-top:.8rem">🎉 Alle Phänomene richtig erklärt!</div>';
+    }
+  } else {
+    const rEl=document.getElementById('phr-'+id);
+    const lEl=document.getElementById('phl-'+phSelLeft);
+    rEl.classList.add('match-no');
+    lEl.classList.remove('match-sel');
+    setTimeout(()=>{rEl.classList.remove('match-no');},600);
+    phSelLeft=null;
+  }
+}
+buildPh();
+
+/* ═══════════════════════════════════════════════
+   TASK 3.2 – MAGNETKRAFT
+═══════════════════════════════════════════════ */
+const kraftData=[
+  {txt:'... wenn der Abstand zwischen Magnet und Objekt kleiner wird.',ans:'größer'},
+  {txt:'... wenn man mehr Windungen zur Spule hinzufügt.',ans:'größer'},
+  {txt:'... wenn der Abstand zwischen Magnet und Objekt größer wird.',ans:'kleiner'},
+  {txt:'... wenn man den Strom im Elektromagneten verringert.',ans:'kleiner'},
+  {txt:'... wenn man einen Eisenkern in die Spule steckt.',ans:'größer'},
+];
+
+function buildKraft(){
+  document.getElementById('kraft-list').innerHTML=kraftData.map((d,i)=>
+    `<div class="kraft-row">
+      <div class="kraft-txt">Die Magnetkraft wird ${d.txt}</div>
+      <div class="kraft-btns">
+        <button class="kb" id="kb${i}g" onclick="kraftAns(${i},'größer')">größer ↑</button>
+        <button class="kb" id="kb${i}k" onclick="kraftAns(${i},'kleiner')">kleiner ↓</button>
+      </div>
+    </div>`
+  ).join('');
+}
+function kraftAns(i,ans){
+  const kd=kraftData[i];
+  const bg=document.getElementById('kb'+i+'g');
+  const bk=document.getElementById('kb'+i+'k');
+  [bg,bk].forEach(b=>{b.disabled=true;b.classList.remove('ok','err')});
+  const chosen=ans==='größer'?bg:bk;
+  const correct=kd.ans==='größer'?bg:bk;
+  chosen.classList.add(ans===kd.ans?'ok':'err');
+  if(ans!==kd.ans) correct.classList.add('ok');
+}
+buildKraft();
+
+/* ═══════════════════════════════════════════════
+   TASK 3.3 – KOMPASS
+═══════════════════════════════════════════════ */
+const kompLabels=[
+  {id:'N',text:'Nord',spot:'kl-N',correct:'Nord'},
+  {id:'S',text:'Süd',spot:'kl-S',correct:'Süd'},
+  {id:'O',text:'Ost',spot:'kl-O',correct:'Ost'},
+  {id:'W',text:'West',spot:'kl-W',correct:'West'},
+];
+
+let kompPicked=null,kompPlaced={};
+
+function buildKomp(){
+  document.getElementById('komp-chips').innerHTML=
+    kompLabels.map(l=>`<span class="chip" id="kchip-${l.id}" onclick="kompPick('${l.id}')">${l.text}</span>`).join('');
+}
+function kompPick(id){
+  document.querySelectorAll('#komp-chips .chip').forEach(c=>c.classList.remove('picked'));
+  document.getElementById('kchip-'+id).classList.add('picked');
+  kompPicked=id;
+}
+function placeKLabel(spotId){
+  if(!kompPicked) return;
+  const spot=document.getElementById('kl-'+spotId);
+  const label=kompLabels.find(l=>l.id===kompPicked);
+  const isCorrect=(kompPicked===spotId);
+  spot.textContent=label.text;
+  spot.classList.add('kfilled');
+  if(!isCorrect) spot.classList.add('kerr');
+  else spot.classList.remove('kerr');
+  kompPlaced[spotId]=kompPicked;
+  document.getElementById('kchip-'+kompPicked).classList.add('used');
+  kompPicked=null;
+  document.querySelectorAll('#komp-chips .chip').forEach(c=>c.classList.remove('picked'));
+  if(Object.keys(kompPlaced).length===4){
+    const allOk=Object.entries(kompPlaced).every(([k,v])=>k===v);
+    document.getElementById('komp-fb').innerHTML=
+      `<div class="fb ${allOk?'ok':'err'}" style="margin-top:.8rem">${allOk?'🎉 Perfekt! Alle Himmelsrichtungen richtig beschriftet!':'❌ Einige sind falsch. Leere das Feld und versuche es nochmal.'}</div>`;
+  }
+}
+buildKomp();
+
+/* ═══════════════════════════════════════════════
+   TASK 4.1 – ELEKTRIZITÄT MC
+═══════════════════════════════════════════════ */
+const elecMC={q:'Was passiert mit dem Elektromagneten, wenn der Strom ausgeschaltet wird?',
+  opts:['Er bleibt genauso stark magnetisch.','Er verliert seine magnetische Kraft.','Er explodiert.','Er dreht sich um 180°.'],
+  ans:1};
+
+document.getElementById('elec-mc').innerHTML=elecMC.opts.map((o,i)=>
+  `<div class="qo" onclick="elecAns(${i})"><input type="radio" name="elec" readonly> ${o}</div>`
+).join('');
+
+function elecAns(i){
+  document.querySelectorAll('#elec-mc .qo').forEach((el,j)=>{
+    el.classList.remove('q-ok','q-err');
+    el.onclick=null;
+    if(j===elecMC.ans) el.classList.add('q-ok');
+    else if(j===i) el.classList.add('q-err');
+  });
+  document.getElementById('elec-mc-fb').innerHTML=
+    `<div class="fb ${i===elecMC.ans?'ok':'err'}">${i===elecMC.ans?'✓ Richtig! Ohne Strom kein Magnetfeld.':'✗ Nicht ganz. Die richtige Antwort: "Er verliert seine magnetische Kraft."'}</div>`;
+}
+
+function toggleModel(id){
+  document.getElementById(id).classList.toggle('show');
+}
+
+/* ═══════════════════════════════════════════════
+   TASK 4.2 – FELDLINIEN CANVAS
+═══════════════════════════════════════════════ */
+let feldConfig='NS',feldPredicted=false,feldPredCorrect=false;
+
+const feldExpls={
+  NS:'Die Feldlinien verlaufen vom Nordpol (N) zum Südpol (S). Die Pole ziehen sich an – das Feld zeigt dazwischen besonders dicht verlaufende Linien.',
+  NN:'Beide Nordpole stoßen sich ab. Die Feldlinien verlaufen von jedem N-Pol nach außen und kreuzen sich nie. Zwischen den Polen gibt es eine feldfreie Zone.',
+  SS:'Beide Südpole stoßen sich ab. Die Feldlinien enden an jedem S-Pol von außen kommend. Zwischen den Polen ist das Feld schwach.'
+};
+
+const feldAnswers={NS:'Anziehung',NN:'Abstoßung',SS:'Abstoßung'};
+
+function selectFeld(cfg,btn){
+  feldConfig=cfg;
+  feldPredicted=false;
+  document.querySelectorAll('.feld-btn').forEach(b=>b.classList.remove('feld-active'));
+  btn.classList.add('feld-active');
+  document.querySelectorAll('.feld-pred-btn').forEach(b=>b.classList.remove('pred-ok','pred-err'));
+  document.getElementById('feld-info').textContent='';
+  document.getElementById('feld-explain').textContent='';
+  clearFeld();
+}
+
+function feldPredict(choice){
+  if(feldPredicted) return;
+  feldPredicted=true;
+  const correct=feldAnswers[feldConfig]===choice;
+  feldPredCorrect=correct;
+  const btnA=document.getElementById('fp-anzieh');
+  const btnB=document.getElementById('fp-abstoss');
+  const chosen=choice==='Anziehung'?btnA:btnB;
+  chosen.classList.add(correct?'pred-ok':'pred-err');
+  if(!correct)(choice==='Anziehung'?btnB:btnA).classList.add('pred-ok');
+  document.getElementById('feld-info').textContent=correct?'✓ Richtig! Jetzt sieh dir die Feldlinien an.':'✗ Schau dir die Feldlinien an – was erkennst du?';
+  document.getElementById('feld-info').style.color=correct?'var(--green)':'var(--red)';
+}
+
+function clearFeld(){
+  const cv=document.getElementById('feld-cv');
+  const ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#1a2540';
+  ctx.fillRect(0,0,cv.width,cv.height);
+}
+
+function drawFeldlinien(){
+  const cv=document.getElementById('feld-cv');
+  cv.width=cv.offsetWidth||480;
+  cv.height=cv.offsetHeight||210;
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  ctx.fillStyle='#1a2540';
+  ctx.fillRect(0,0,W,H);
+
+  const cx=W/2,cy=H/2;
+  const d=W*0.22;
+  const p1={x:cx-d,y:cy};
+  const p2={x:cx+d,y:cy};
+
+  let q1,q2;
+  if(feldConfig==='NS'){q1=1;q2=-1;}
+  else if(feldConfig==='NN'){q1=1;q2=1;}
+  else{q1=-1;q2=-1;}
+
+  function field(x,y){
+    let fx=0,fy=0;
+    const dx1=x-p1.x,dy1=y-p1.y,r1=Math.sqrt(dx1*dx1+dy1*dy1);
+    if(r1>1){fx+=q1*dx1/(r1*r1*r1)*5000;fy+=q1*dy1/(r1*r1*r1)*5000;}
+    const dx2=x-p2.x,dy2=y-p2.y,r2=Math.sqrt(dx2*dx2+dy2*dy2);
+    if(r2>1){fx+=q2*dx2/(r2*r2*r2)*5000;fy+=q2*dy2/(r2*r2*r2)*5000;}
+    return{fx,fy};
+  }
+
+  function traceLine(sx,sy,color){
+    ctx.beginPath();ctx.moveTo(sx,sy);
+    let x=sx,y=sy;
+    for(let s=0;s<400;s++){
+      const {fx,fy}=field(x,y);
+      const mag=Math.sqrt(fx*fx+fy*fy);
+      if(mag<0.001)break;
+      const step=3;
+      x+=step*fx/mag;y+=step*fy/mag;
+      ctx.lineTo(x,y);
+      const d1=Math.hypot(x-p1.x,y-p1.y);
+      const d2=Math.hypot(x-p2.x,y-p2.y);
+      if(d1<16||d2<16)break;
+      if(x<-20||x>W+20||y<-20||y>H+20)break;
+    }
+    ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke();
+  }
+
+  // Draw field lines
+  const nLines=feldConfig==='NS'?14:8;
+  for(let i=0;i<nLines;i++){
+    const angle=(i/nLines)*Math.PI*2;
+    const r=18;
+    if(q1>0){
+      traceLine(p1.x+Math.cos(angle)*r,p1.y+Math.sin(angle)*r,'rgba(0,201,255,0.7)');
+    }
+    if(q2>0){
+      traceLine(p2.x+Math.cos(angle)*r,p2.y+Math.sin(angle)*r,'rgba(0,201,255,0.55)');
+    }
+  }
+  if(q1<0&&q2<0){
+    // Reverse trace for S-S
+    const tmpQ1=q1,tmpQ2=q2;
+    for(let i=0;i<8;i++){
+      const angle=(i/8)*Math.PI*2;
+      const r=18;
+      // Trace backward (negate field)
+      ctx.beginPath();
+      let x=p1.x+Math.cos(angle)*r,y=p1.y+Math.sin(angle)*r;
+      ctx.moveTo(x,y);
+      for(let s=0;s<400;s++){
+        const {fx,fy}=field(x,y);
+        const mag=Math.sqrt(fx*fx+fy*fy);
+        if(mag<0.001)break;
+        x-=3*fx/mag;y-=3*fy/mag;
+        ctx.lineTo(x,y);
+        if(x<-20||x>W+20||y<-20||y>H+20)break;
+      }
+      ctx.strokeStyle='rgba(239,68,68,0.6)';ctx.lineWidth=1.4;ctx.stroke();
+
+      ctx.beginPath();
+      x=p2.x+Math.cos(angle)*r;y=p2.y+Math.sin(angle)*r;
+      ctx.moveTo(x,y);
+      for(let s=0;s<400;s++){
+        const {fx,fy}=field(x,y);
+        const mag=Math.sqrt(fx*fx+fy*fy);
+        if(mag<0.001)break;
+        x-=3*fx/mag;y-=3*fy/mag;
+        ctx.lineTo(x,y);
+        if(x<-20||x>W+20||y<-20||y>H+20)break;
+      }
+      ctx.strokeStyle='rgba(239,68,68,0.55)';ctx.lineWidth=1.4;ctx.stroke();
+    }
+  }
+
+  // Draw magnets
+  function drawMagnet(p,isNorth){
+    const w=54,h=26,r=7;
+    const x=p.x-w/2,y=p.y-h/2;
+    ctx.beginPath();
+    ctx.roundRect(x,y,w,h,r);
+    ctx.fillStyle=isNorth?'#3b82f6':'#ef4444';
+    ctx.fill();
+    ctx.fillStyle='white';
+    ctx.font='bold 13px Nunito,sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(isNorth?'N':'S',p.x,p.y);
+  }
+
+  if(feldConfig==='NS'){drawMagnet(p1,true);drawMagnet(p2,false);}
+  else if(feldConfig==='NN'){drawMagnet(p1,true);drawMagnet(p2,true);}
+  else{drawMagnet(p1,false);drawMagnet(p2,false);}
+
+  document.getElementById('feld-explain').textContent=feldExpls[feldConfig];
+}
+
+/* ═══════════════════════════════════════════════
+   TASK 4.3 – QUIZ
+═══════════════════════════════════════════════ */
+const quizData=[
+  {q:'Welche Materialien werden von Magneten angezogen?',
+   opts:['Aluminium und Kupfer','Eisen, Nickel und Kobalt','Holz und Plastik','Gold und Silber'],ans:1},
+  {q:'Wie nennt man die Regel „Gleiche Pole stoßen sich ab"?',
+   opts:['Magnetregel','Kraftregel','Polregel','Feldlinienregel'],ans:2},
+  {q:'Wo ist die Magnetkraft am stärksten?',
+   opts:['In der Mitte des Magneten','Überall gleich stark','Außerhalb des Magneten','An den Polen'],ans:3},
+  {q:'Was zeigen Feldlinien an?',
+   opts:['Die Temperatur des Magneten','Die Richtung und Stärke des Magnetfelds','Die Farbe des Magneten','Die Masse des Magneten'],ans:1},
+  {q:'Was entdeckte Hans Christian Oersted?',
+   opts:['Den Nordpol der Erde','Das erste Magnetmineral','Die Polregel','Dass elektrischer Strom ein Magnetfeld erzeugt'],ans:3},
+  {q:'Wie kann man einen Elektromagneten stärker machen?',
+   opts:['Den Strom verringern','Die Windungszahl erhöhen','Den Eisenkern entfernen','Den Magneten abkühlen'],ans:1},
+  {q:'In welche Richtung zeigt die Nordnadel eines Kompasses?',
+   opts:['Zum geografischen Südpol','Immer nach Osten','Zum magnetischen Nordpol der Erde','Zum nächsten Eisenstück'],ans:2},
+  {q:'Was passiert, wenn zwei Südpole aufeinandertreffen?',
+   opts:['Sie ziehen sich an','Nichts passiert','Sie stoßen sich ab','Sie werden zu einem Nordpol'],ans:2},
+];
+
+let quizAnswers={};
+
+function buildQuiz(){
+  quizAnswers={};
+  document.getElementById('quiz-qs').innerHTML=quizData.map((q,qi)=>
+    `<div class="quiz-q" id="qq${qi}">
+      <p>${qi+1}. ${q.q}</p>
+      <div class="quiz-opts">${q.opts.map((o,oi)=>
+        `<div class="qo" id="qo${qi}-${oi}" onclick="quizPick(${qi},${oi})">
+          <input type="radio" name="q${qi}"> ${o}</div>`
+      ).join('')}</div>
+    </div>`
+  ).join('');
+  document.getElementById('quiz-result').classList.remove('show');
+}
+function quizPick(qi,oi){
+  if(quizAnswers[qi]!==undefined) return;
+  quizAnswers[qi]=oi;
+  document.querySelectorAll(`#qq${qi} .qo`).forEach(el=>el.classList.add('qo-picked'));
+}
+function submitQuiz(){
+  let score=0;
+  quizData.forEach((q,qi)=>{
+    const picked=quizAnswers[qi];
+    document.querySelectorAll(`#qq${qi} .qo`).forEach((el,oi)=>{
+      el.onclick=null;
+      if(oi===q.ans) el.classList.add('q-ok');
+      else if(oi===picked&&picked!==q.ans) el.classList.add('q-err');
+    });
+    if(picked===q.ans) score++;
+  });
+  const pct=Math.round(score/quizData.length*100);
+  const msgs=['Noch einmal versuchen! 💪','Gut gemacht – übe die schwachen Stellen! 📚','Super! Fast alles richtig! 🌟','Perfekt! Du bist ein Magnetismus-Experte! 🏆'];
+  const msgIdx=pct<50?0:pct<75?1:pct<100?2:3;
+  document.getElementById('quiz-score').textContent=score+'/'+quizData.length;
+  document.getElementById('quiz-msg').textContent=msgs[msgIdx];
+  document.getElementById('quiz-result').classList.add('show');
+}
+function resetQuiz(){buildQuiz();}
+buildQuiz();
+
+/* ═══════════════════════════════════════════════
+   Lazy canvas init on DS4 show
+═══════════════════════════════════════════════ */
+function onShowDS4(){
+  setTimeout(()=>{clearFeld();},100);
+}
+const origShowDS=showDS;
+window.showDS=function(n){origShowDS(n);if(n===4)onShowDS4();};
+
+// Init canvas when loaded
+window.addEventListener('load',()=>{
+  const cv=document.getElementById('feld-cv');
+  cv.width=cv.offsetWidth||480;cv.height=cv.offsetHeight||210;
+  clearFeld();
+});
+</script>
+</body>
+</html>
